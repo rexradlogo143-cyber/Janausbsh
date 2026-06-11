@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>🔐 REXRAD RANSOMWARE | PREMIUM SECURITY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at center, #0a0f2a 0%, #050814 100%);
+            font-family: 'Segoe UI', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Gradient Background - Soft */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(125deg, #0a0f2a 0%, #0c1445 40%, #0a1a3a 70%, #050814 100%);
+            background-size: 200% 200%;
+            animation: bgShift 15s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes bgShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Orbs - Soft */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            pointer-events: none;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+            50% { transform: translate(40px, -40px) scale(1.1); opacity: 0.35; }
+        }
+
+        .orb-1 { width: 400px; height: 400px; background: #1a4aff; top: -150px; left: -150px; animation-delay: 0s; }
+        .orb-2 { width: 450px; height: 450px; background: #0066ff; bottom: -200px; right: -200px; animation-delay: 5s; }
+        .orb-3 { width: 300px; height: 300px; background: #3388ff; top: 50%; left: 20%; animation-delay: 10s; }
+        .orb-4 { width: 250px; height: 250px; background: #00aaff; bottom: 30%; right: 10%; animation-delay: 3s; }
+
+        /* Matrix Rain - Soft */
+        #matrixCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        /* Flash Senter - Lembut */
+        .flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(80, 160, 220, 0.7) 0%, rgba(50, 120, 200, 0.4) 40%, transparent 100%);
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.02s;
+        }
+
+        .flash.active {
+            opacity: 1;
+            animation: flashAnim 0.2s ease-out;
+        }
+
+        @keyframes flashAnim {
+            0% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+
+        /* Torch Indicator - Lembut */
+        .torch {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(8, 18, 38, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 8px 22px;
+            border-radius: 50px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            color: #88aadd;
+            border: 1px solid rgba(100, 150, 200, 0.3);
+            font-weight: 500;
+            letter-spacing: 1px;
+            pointer-events: none;
+            font-family: monospace;
+        }
+
+        .torch .icon {
+            font-size: 14px;
+            animation: torchBlink 1s infinite;
+        }
+
+        @keyframes torchBlink {
+            0%, 100% { opacity: 0.6; text-shadow: 0 0 2px #88aadd; }
+            50% { opacity: 1; text-shadow: 0 0 8px #88aadd; }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Main Card - Soft Glass */
+        .card {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(10, 20, 40, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            border: 1px solid rgba(100, 150, 200, 0.2);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 80, 160, 0.05);
+            overflow: hidden;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header - Soft */
+        .header {
+            padding: 35px 25px 20px;
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 65px;
+            filter: drop-shadow(0 0 15px rgba(0, 80, 160, 0.4));
+            animation: iconPulse 2s infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(0,80,160,0.3)); }
+            50% { transform: scale(1.02); filter: drop-shadow(0 0 20px rgba(0,120,200,0.5)); }
+        }
+
+        .title {
+            font-size: 23px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #88bbee, #5599dd, #3377bb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-top: 12px;
+            letter-spacing: 1px;
+        }
+
+        .badge {
+            color: rgba(120, 170, 220, 0.5);
+            font-size: 9px;
+            margin-top: 6px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Content */
+        .content {
+            padding: 0 22px;
+        }
+
+        /* Alert - Soft */
+        .alert {
+            background: rgba(30, 60, 100, 0.2);
+            border-left: 3px solid #5599dd;
+            padding: 12px 15px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+        }
+
+        .alert p {
+            color: #aaccee;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* File List - Soft */
+        .file-area {
+            background: rgba(15, 30, 50, 0.4);
+            border-radius: 22px;
+            padding: 14px;
+            margin-bottom: 22px;
+            max-height: 180px;
+            overflow-y: auto;
+            border: 1px solid rgba(100, 150, 200, 0.1);
+        }
+
+        .file-header {
+            color: #88aadd;
+            font-size: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(100, 150, 200, 0.05);
+            font-size: 10px;
+            color: #bbd4ff;
+            font-family: monospace;
+        }
+
+        .file-item::before {
+            content: "🔒";
+            font-size: 9px;
+        }
+
+        /* Price - Soft */
+        .price-area {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .price-label {
+            color: rgba(120, 170, 220, 0.5);
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .price-value {
+            font-size: 38px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #88bbee, #5599dd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 5px 0;
+        }
+
+        .price-value small {
+            font-size: 13px;
+        }
+
+        /* Wallet - Soft */
+        .wallet {
+            background: rgba(15, 35, 60, 0.4);
+            border-radius: 22px;
+            padding: 12px 16px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(150, 180, 220, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .wallet:hover {
+            border-color: #ccaa66;
+            background: rgba(20, 45, 75, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .wallet-label {
+            font-size: 8px;
+            color: #ccaa66;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+
+        .wallet-addr {
+            font-family: monospace;
+            font-size: 10px;
+            color: #cce4ff;
+            word-break: break-all;
+        }
+
+        .copy-status {
+            font-size: 8px;
+            color: #77ccaa;
+            margin-top: 6px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* Timer - Soft */
+        .timer-area {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .timer-ring {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 10px;
+        }
+
+        .timer-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .timer-ring circle {
+            fill: none;
+            stroke-width: 4;
+        }
+
+        .timer-ring .ring-bg {
+            stroke: rgba(100, 150, 200, 0.15);
+        }
+
+        .timer-ring .ring-progress {
+            stroke: url(#blueGrad);
+            stroke-linecap: round;
+            stroke-dasharray: 350;
+            stroke-dashoffset: 350;
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        .timer-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .timer-digits {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #88bbee, #5599dd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: monospace;
+        }
+
+        .timer-label {
+            font-size: 7px;
+            color: rgba(120, 170, 220, 0.5);
+        }
+
+        .deadline {
+            font-size: 9px;
+            color: rgba(120, 170, 220, 0.35);
+            margin-top: 5px;
+        }
+
+        /* Input - Soft */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .code-input {
+            flex: 1;
+            background: rgba(15, 35, 60, 0.4);
+            border: 1px solid rgba(100, 150, 200, 0.25);
+            border-radius: 40px;
+            padding: 12px 18px;
+            color: #cce4ff;
+            font-size: 12px;
+            font-family: monospace;
+            outline: none;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .code-input:focus {
+            border-color: #88bbee;
+            background: rgba(20, 45, 75, 0.5);
+            box-shadow: 0 0 12px rgba(100, 150, 200, 0.15);
+        }
+
+        .code-input::placeholder {
+            color: rgba(120, 170, 220, 0.35);
+            letter-spacing: 0;
+            font-size: 10px;
+        }
+
+        .unlock-btn {
+            background: linear-gradient(135deg, #4488cc, #2266aa);
+            border: none;
+            border-radius: 40px;
+            padding: 0 24px;
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 18px rgba(0, 80, 160, 0.2);
+        }
+
+        .unlock-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Footer - Soft */
+        .footer {
+            padding: 18px 22px 28px;
+            text-align: center;
+        }
+
+        .footer-note {
+            font-size: 8px;
+            color: rgba(120, 170, 220, 0.3);
+            line-height: 1.5;
+        }
+
+        /* Scroll */
+        .file-area::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .file-area::-webkit-scrollbar-track {
+            background: rgba(100, 150, 200, 0.05);
+        }
+
+        .file-area::-webkit-scrollbar-thumb {
+            background: #5599dd;
+            border-radius: 10px;
+        }
+
+        /* Success State - Soft */
+        .success .icon {
+            filter: drop-shadow(0 0 15px rgba(80, 200, 160, 0.4));
+        }
+
+        .success .title {
+            background: linear-gradient(135deg, #77ddbb, #55ccaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shakeAnim 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="flash" id="flashOverlay"></div>
+
+    <div class="torch" id="torchIndicator">
+        <span class="icon">🔦</span>
+        <span>TORCH MODE</span>
+    </div>
+
+    <div class="container">
+        <div class="card" id="mainCard">
+            <div class="header">
+                <div class="icon">𝐑𝐀𝐍𝐒𝐎𝐌𝐄𝐖𝐄𝐑 𝐑𝐄𝐗𝐑𝐀𝐃 🚀</div>
+                <div class="title">REXRAD RANSOMWARE</div>
+                <div class="badge">ENCRYPTED • SECURE LOCK v5.0</div>
+            </div>
+
+            <div class="content">
+                <div class="alert">
+                    <p>⚠️ PERINGATAN ⚠️<br>Semua file telah dienkripsi dengan AES-256. Jangan matikan perangkat atau data akan hilang permanen.</p>
+                </div>
+
+                <div class="file-area">
+                    <div class="file-header">
+                        <span>📁 FILE TERENKRIPSI</span>
+                        <span id="fileCount">21 file</span>
+                    </div>
+                    <div id="fileList">
+                        <div class="file-item">Dokumen_Utama.pdf [LOCKED]</div>
+                        <div class="file-item">Data_Keuangan.xlsx [LOCKED]</div>
+                        <div class="file-item">Wallet_Private.dat [LOCKED]</div>
+                        <div class="file-item">Database_Backup.sql [LOCKED]</div>
+                        <div class="file-item">Source_Code.zip [LOCKED]</div>
+                    </div>
+                </div>
+
+                <div class="price-area">
+                    <div class="price-label">TEBUSAN</div>
+                    <div class="price-value">Rp 100.00<small>IDR</small></div>
+                    <div class="price-label" style="margin-top: 4px;">atau 0.95 BTC</div>
+                </div>
+
+                <div class="wallet" id="walletCard">
+                    <div class="wallet-label">𝐓𝐅 𝐊𝐄 𝐒𝐈𝐍𝐉 𝐘𝐀 𝐀𝐍𝐉</div>
+                    <div class="wallet-addr" id="walletAddress">DANA : 085199755132
+                    GOPAY : 085199755132>
+                    <div class="copy-status" id="copyMsg">📋 tap to copy</div>
+                </div>
+
+                <div class="timer-area">
+                    <div class="timer-ring">
+                        <svg viewBox="0 0 130 130">
+                            <defs>
+                                <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#3377bb"/>
+                                    <stop offset="100%" style="stop-color:#77aadd"/>
+                                </linearGradient>
+                            </defs>
+                            <circle class="ring-bg" cx="65" cy="65" r="57"></circle>
+                            <circle class="ring-progress" id="timerProgress" cx="65" cy="65" r="57"></circle>
+                        </svg>
+                        <div class="timer-center">
+                            <div class="timer-digits" id="timerDisplay">47:59:59</div>
+                            <div class="timer-label">tersisa</div>
+                        </div>
+                    </div>
+                    <div class="deadline">⏰ Batas waktu: 48 jam ⏰</div>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" class="code-input" id="codeInput" placeholder="MASUKKAN KODE DEKRIPSI" autocomplete="off">
+                    <button class="unlock-btn" id="unlockBtn">🔓 UNLOCK</button>
+                </div>
+            </div>
+
+            <div class="footer">
+                <div class="footer-note">
+                    ⚡ Pembayaran diverifikasi otomatis | Data akan hilang jika timeout<br>
+                    ⚡ REXRAD SECURE v5.0
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== KONFIGURASI ====================
+        const PASSWORD = "REXRAD22";
+        let timeLeft = 48 * 3600;
+        let isDecrypted = false;
+        let timerInterval;
+        let flashInterval;
+
+        // DOM Elements
+        const flashOverlay = document.getElementById('flashOverlay');
+        const torchIndicator = document.getElementById('torchIndicator');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerProgress = document.getElementById('timerProgress');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const codeInput = document.getElementById('codeInput');
+        const walletCard = document.getElementById('walletCard');
+        const copyMsg = document.getElementById('copyMsg');
+        const mainCard = document.getElementById('mainCard');
+
+        // Circle circumference: 2 * pi * 57 = 358.14
+        const circumference = 2 * Math.PI * 57;
+        timerProgress.style.strokeDasharray = circumference;
+
+        // ==================== SENTER FLASH ====================
+        function triggerFlash() {
+            flashOverlay.classList.remove('active');
+            void flashOverlay.offsetWidth;
+            flashOverlay.classList.add('active');
+            
+            document.body.style.filter = 'brightness(1.08)';
+            setTimeout(() => {
+                document.body.style.filter = 'none';
+            }, 150);
+            
+            if(navigator.vibrate) navigator.vibrate(50);
+            
+            torchIndicator.style.animation = 'none';
+            setTimeout(() => {
+                torchIndicator.style.animation = 'fadeIn 0.3s ease';
+            }, 10);
+            
+            mainCard.style.transform = 'scale(0.99)';
+            setTimeout(() => {
+                mainCard.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        function startFlashInterval() {
+            flashInterval = setInterval(() => {
+                if(!isDecrypted) triggerFlash();
+            }, 15000);
+        }
+
+        // Initial flashes
+        setTimeout(triggerFlash, 300);
+        setTimeout(triggerFlash, 1200);
+        setTimeout(triggerFlash, 3000);
+        startFlashInterval();
+
+        // ==================== MATRIX RAIN ====================
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()";
+        const fontSize = 14;
+        let columns = Math.floor(canvas.width / fontSize);
+        let drops = [];
+
+        function initDrops() {
+            columns = Math.floor(canvas.width / fontSize);
+            drops = [];
+            for(let i = 0; i < columns; i++) drops[i] = Math.random() * -100;
+        }
+        initDrops();
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 8, 20, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            for(let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                const x = i * fontSize;
+                const y = drops[i] * fontSize;
+                
+                if(y > 0 && y < canvas.height) {
+                    ctx.fillStyle = `rgba(80, 140, 210, ${Math.random() * 0.3 + 0.1})`;
+                    ctx.font = fontSize + 'px monospace';
+                    ctx.fillText(text, x, y);
+                }
+                
+                if(y > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 50);
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initDrops();
+        });
+
+        // ==================== FILE LIST ====================
+        const additionalFiles = [
+            "Backup_Server_2024.sql", "Kontrak_Rahasia.pdf", "Data_Karyawan.xlsx",
+            "Project_Source.zip", "Database_Production.db", "API_Keys.json",
+            "SSH_Private_Key.ppk", "Bitcoin_Wallet.dat", "Email_Backup.mbox",
+            "Master_Encryption.key", "SSL_Certificate.pem", "Config_Production.env",
+            "User_Database.sql", "Financial_Report.xlsx", "Project_Docs.zip"
+        ];
+
+        setTimeout(() => {
+            const container = document.getElementById('fileList');
+            additionalFiles.forEach(file => {
+                const div = document.createElement('div');
+                div.className = 'file-item';
+                div.textContent = file + ' [LOCKED]';
+                container.appendChild(div);
+            });
+            document.getElementById('fileCount').innerText = (5 + additionalFiles.length) + ' file';
+        }, 500);
+
+        // ==================== TIMER ====================
+        function updateTimer() {
+            if(isDecrypted) return;
+            
+            if(timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerDisplay.textContent = "00:00:00";
+                localStorage.clear();
+                document.querySelector('.alert p').innerHTML = '💀 WAKTU HABIS! DATA TELAH DIHAPUS PERMANEN 💀';
+                unlockBtn.disabled = true;
+                codeInput.disabled = true;
+                triggerFlash();
+                return;
+            }
+            
+            timeLeft--;
+            const hours = Math.floor(timeLeft / 3600);
+            const minutes = Math.floor((timeLeft % 3600) / 60);
+            const seconds = timeLeft % 60;
+            
+            timerDisplay.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            const progress = timeLeft / (48 * 3600);
+            const offset = circumference * (1 - progress);
+            timerProgress.style.strokeDashoffset = offset;
+            
+            if(timeLeft < 3600 && timeLeft % 10 === 0) triggerFlash();
+        }
+        
+        timerInterval = setInterval(updateTimer, 1000);
+
+        // ==================== COPY WALLET ====================
+        walletCard.addEventListener('click', async () => {
+            const text = document.getElementById('walletAddress').innerText;
+            try {
+                await navigator.clipboard.writeText(text);
+                copyMsg.innerHTML = '✅ Address copied!';
+                copyMsg.style.opacity = '1';
+                setTimeout(() => {
+                    copyMsg.style.opacity = '0';
+                    setTimeout(() => {
+                        copyMsg.innerHTML = '📋 tap to copy';
+                    }, 500);
+                }, 2000);
+                triggerFlash();
+            } catch(e) {}
+        });
+
+        // ==================== DEKRIPSI ====================
+        function checkDecrypt() {
+            const inputCode = codeInput.value.trim();
+            
+            if(inputCode === PASSWORD) {
+                isDecrypted = true;
+                clearInterval(timerInterval);
+                clearInterval(flashInterval);
+                triggerFlash();
+                triggerFlash();
+                
+                mainCard.classList.add('success');
+                mainCard.innerHTML = `
+                    <div class="header">
+                        <div class="icon">NAH GITU DONG TF</div>
+                        <div class="title">DECRYPTED</div>
+                        <div class="badge">FILES RESTORED SUCCESSFULLY</div>
+                    </div>
+                    <div class="content">
+                        <div class="alert" style="border-left-color: #77ccaa;">
+                            <p style="color: #aaddcc;">✅ DEKRIPSI BERHASIL! ✅<br>Semua file Anda telah berhasil didekripsi. Halaman akan ditutup.</p>
+                        </div>
+                        <div class="price-area">
+                            <div class="price-value" style="background: linear-gradient(135deg, #77ddbb, #55ccaa); -webkit-background-clip: text; background-clip: text; color: transparent;">
+                                ACCESS GRANTED
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer">
+                        <div class="footer-note">✨ Terima kasih telah bekerja sama dengan REXRAD SECURE ✨</div>
+                    </div>
+                `;
+                
+                localStorage.removeItem('RANSOM_INFECTED');
+                
+                setTimeout(() => {
+                    window.location.href = "about:blank";
+                    window.close();
+                }, 4000);
+            } else {
+                triggerFlash();
+                codeInput.classList.add('shake');
+                setTimeout(() => codeInput.classList.remove('shake'), 300);
+                
+                timeLeft = Math.max(0, timeLeft - 1800);
+                copyMsg.innerHTML = '𝗖𝗢𝗗𝗘 𝗟𝗨 𝗦𝗔𝗟𝗔𝗛 𝗚𝗢𝗕𝗟𝗢𝗞';
+                copyMsg.style.color = '#dd8888';
+                copyMsg.style.opacity = '1';
+                setTimeout(() => {
+                    copyMsg.style.opacity = '0';
+                    setTimeout(() => {
+                        copyMsg.innerHTML = '📋 tap to copy';
+                        copyMsg.style.color = '';
+                    }, 500);
+                }, 2000);
+                
+                setTimeout(() => triggerFlash(), 200);
+            }
+        }
+        
+        unlockBtn.addEventListener('click', checkDecrypt);
+        codeInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') checkDecrypt();
+        });
+
+        // ==================== PERSISTENCE & ANTI INSPECT ====================
+        localStorage.setItem('RANSOM_INFECTED', 'true');
+        
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I') || 
+               (e.ctrlKey && e.key === 'u') || (e.ctrlKey && e.key === 's')) {
+                e.preventDefault();
+                triggerFlash();
+                return false;
+            }
+        });
+
+        // Console log
+        console.log("%c💙 REXRAD RANSOMWARE - SOFT BLUE EDITION 💙", "color: #88aadd; font-size: 14px; font-weight: bold;");
+        console.log("%c🔓 PASSWORD: REXRAD22", "color: #ccaa66; font-size: 12px; font-weight: bold;");
+        console.log("%c🔦 Soft torch effect active", "color: #88aadd; font-size: 10px;");
+    </script>
+</body>
+</html>
